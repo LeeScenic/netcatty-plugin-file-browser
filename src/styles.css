@@ -1,0 +1,1572 @@
+.nex-root {
+  --plugin-color-background: hsl(var(--background));
+  --plugin-color-foreground: hsl(var(--foreground));
+  --plugin-color-primary: hsl(var(--primary));
+  --plugin-color-primary-foreground: hsl(var(--primary-foreground));
+  --plugin-color-muted-foreground: hsl(var(--muted-foreground));
+  --plugin-color-border: hsl(var(--border));
+  --plugin-panel: color-mix(in srgb, var(--plugin-color-background) 94%, var(--plugin-color-foreground));
+  --plugin-panel-raised: color-mix(in srgb, var(--plugin-color-background) 89%, var(--plugin-color-foreground));
+  --plugin-soft-line: color-mix(in srgb, var(--plugin-color-border) 72%, transparent);
+  --plugin-success: #36c98f;
+  --plugin-warning: #f0aa42;
+  --plugin-danger: #f26f74;
+  --plugin-blue: #62a8ff;
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--plugin-color-foreground);
+  background: var(--plugin-color-background);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.nex-root *,
+.nex-root *::before,
+.nex-root *::after {
+  box-sizing: border-box;
+}
+
+.nex-root button,
+.nex-root input,
+.nex-root select {
+  font: inherit;
+}
+
+.nex-root button {
+  color: inherit;
+}
+
+.nex-muted {
+  color: var(--plugin-color-muted-foreground);
+}
+
+.nex-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--plugin-soft-line);
+  background: var(--plugin-panel);
+  flex-wrap: wrap;
+}
+
+.nex-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 120px;
+}
+
+.nex-brand-mark {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 21px;
+  margin-top: 3px;
+  border-radius: 5px;
+  background: linear-gradient(145deg, var(--plugin-color-primary), color-mix(in srgb, var(--plugin-color-primary) 68%, #36c98f));
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--plugin-color-primary) 32%, transparent);
+}
+
+.nex-brand-mark::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 3px;
+  width: 11px;
+  height: 7px;
+  border-radius: 4px 4px 1px 1px;
+  background: color-mix(in srgb, var(--plugin-color-primary) 86%, #36c98f);
+}
+
+.nex-brand-mark::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--plugin-color-primary-foreground) 72%, transparent);
+  box-shadow: 0 -5px 0 color-mix(in srgb, var(--plugin-color-primary-foreground) 44%, transparent);
+}
+
+.nex-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nex-brand-text strong {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.nex-brand-text span {
+  color: var(--plugin-color-muted-foreground);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.nex-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+}
+
+.nex-btn,
+.nex-icon-btn,
+.nex-host-select,
+.nex-search,
+.nex-crumb,
+.nex-file-row {
+  outline: none;
+}
+
+.nex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 29px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--plugin-color-border) 88%, transparent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--plugin-color-background) 78%, var(--plugin-color-foreground));
+  color: var(--plugin-color-foreground);
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 130ms ease, border-color 130ms ease, transform 130ms ease, opacity 130ms ease;
+}
+
+.nex-btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--plugin-color-border) 60%, var(--plugin-color-foreground));
+  background: color-mix(in srgb, var(--plugin-color-background) 67%, var(--plugin-color-foreground));
+}
+
+.nex-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.nex-btn:focus-visible,
+.nex-icon-btn:focus-visible,
+.nex-host-select:focus-visible,
+.nex-search:focus-visible,
+.nex-root-input:focus-visible,
+.nex-crumb:focus-visible,
+.nex-file-row:focus-visible,
+.nex-tree-row:focus-visible,
+.nex-segment button:focus-visible,
+.nex-load-more:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--plugin-color-primary) 72%, white);
+  outline-offset: 1px;
+}
+
+.nex-btn:disabled,
+.nex-icon-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.nex-btn-primary {
+  border-color: color-mix(in srgb, var(--plugin-color-primary) 78%, #000);
+  background: var(--plugin-color-primary);
+  color: var(--plugin-color-primary-foreground);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--plugin-color-primary) 20%, transparent);
+}
+
+.nex-btn-primary:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--plugin-color-primary) 68%, white);
+  background: color-mix(in srgb, var(--plugin-color-primary) 88%, white);
+}
+
+.nex-btn-subtle {
+  background: transparent;
+}
+
+.nex-btn-small {
+  min-height: 26px;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.nex-btn-large {
+  min-height: 38px;
+  padding: 7px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.nex-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.nex-icon-btn:hover:not(:disabled) {
+  border-color: var(--plugin-soft-line);
+  background: color-mix(in srgb, var(--plugin-color-background) 82%, var(--plugin-color-foreground));
+  color: var(--plugin-color-foreground);
+}
+
+.nex-host-select {
+  min-width: 92px;
+  max-width: 170px;
+  min-height: 29px;
+  padding: 3px 25px 3px 8px;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 7px;
+  background-color: var(--plugin-color-background);
+  color: var(--plugin-color-foreground);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.nex-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--plugin-soft-line);
+  background: color-mix(in srgb, var(--plugin-color-primary) 12%, var(--plugin-color-background));
+  color: color-mix(in srgb, var(--plugin-color-foreground) 92%, var(--plugin-color-primary));
+  font-size: 11px;
+}
+
+.nex-banner-success {
+  background: color-mix(in srgb, var(--plugin-success) 12%, var(--plugin-color-background));
+  color: color-mix(in srgb, var(--plugin-success) 55%, var(--plugin-color-foreground));
+}
+
+.nex-banner-error {
+  background: color-mix(in srgb, var(--plugin-danger) 13%, var(--plugin-color-background));
+  color: color-mix(in srgb, var(--plugin-danger) 68%, var(--plugin-color-foreground));
+}
+
+.nex-banner-close {
+  width: 23px;
+  height: 23px;
+  font-size: 15px;
+}
+
+.nex-local-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--plugin-soft-line);
+  background: color-mix(in srgb, var(--plugin-color-primary) 8%, var(--plugin-color-background));
+}
+
+.nex-local-strip strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nex-local-badge {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border: 1px solid color-mix(in srgb, var(--plugin-color-primary) 42%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--plugin-color-primary) 14%, transparent);
+  color: color-mix(in srgb, var(--plugin-color-primary) 72%, var(--plugin-color-foreground));
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.nex-strip-spacer {
+  flex: 1 1 auto;
+}
+
+.nex-navbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--plugin-soft-line);
+  background: var(--plugin-color-background);
+}
+
+.nex-nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: 0 0 auto;
+}
+
+.nex-nav-buttons .nex-icon-btn {
+  width: 27px;
+  height: 27px;
+  font-size: 16px;
+}
+
+.nex-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+
+.nex-crumb {
+  max-width: 150px;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--plugin-color-muted-foreground);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.nex-crumb:hover {
+  background: color-mix(in srgb, var(--plugin-color-foreground) 7%, transparent);
+  color: var(--plugin-color-foreground);
+}
+
+.nex-crumb.is-current {
+  color: var(--plugin-color-foreground);
+  font-weight: 650;
+}
+
+.nex-crumb-sep,
+.nex-crumb-ellipsis {
+  color: color-mix(in srgb, var(--plugin-color-muted-foreground) 62%, transparent);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+.nex-root-form {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nex-root-input {
+  min-width: 0;
+  height: 27px;
+  flex: 1 1 auto;
+  padding: 3px 7px;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 6px;
+  outline: none;
+  background: color-mix(in srgb, var(--plugin-color-background) 94%, var(--plugin-color-foreground));
+  color: var(--plugin-color-foreground);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+}
+
+.nex-root-input::placeholder {
+  color: var(--plugin-color-muted-foreground);
+}
+
+.nex-root-input:disabled {
+  opacity: 0.55;
+}
+
+.nex-root-submit {
+  min-height: 27px;
+  padding: 3px 7px;
+  font-size: 10px;
+}
+
+.nex-workspace {
+  flex: 1 1 0%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.nex-workspace > [data-split-handle] {
+  cursor: col-resize;
+}
+
+.nex-workspace > [data-split-handle]::after {
+  content: "";
+  position: absolute;
+  inset: 0 -3px;
+}
+
+.nex-file-pane {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: color-mix(in srgb, var(--plugin-color-background) 98%, var(--plugin-color-foreground));
+}
+
+.nex-file-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 7px 7px 6px;
+  border-bottom: 1px solid var(--plugin-soft-line);
+}
+
+.nex-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nex-search-icon {
+  position: absolute;
+  left: 8px;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.nex-search {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding: 4px 8px 4px 26px;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--plugin-color-background) 94%, var(--plugin-color-foreground));
+  color: var(--plugin-color-foreground);
+  font-size: 11px;
+}
+
+.nex-search::placeholder {
+  color: color-mix(in srgb, var(--plugin-color-muted-foreground) 82%, transparent);
+}
+
+.nex-count {
+  flex: 0 0 auto;
+  min-width: 24px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--plugin-color-foreground) 7%, transparent);
+  color: var(--plugin-color-muted-foreground);
+  font-size: 9px;
+  text-align: center;
+}
+
+.nex-file-list {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+
+.nex-tree-list {
+  padding: 3px;
+}
+
+.nex-tree-row {
+  display: grid;
+  grid-template-columns: 12px 29px minmax(0, 1fr) minmax(24px, auto);
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 27px;
+  padding: 2px 6px 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--plugin-color-foreground);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 100ms ease, border-color 100ms ease;
+}
+
+.nex-tree-row:hover {
+  background: color-mix(in srgb, var(--plugin-color-foreground) 6%, transparent);
+}
+
+.nex-tree-row.is-directory:hover {
+  background: color-mix(in srgb, var(--plugin-color-primary) 9%, transparent);
+}
+
+.nex-tree-row.is-active {
+  border-color: color-mix(in srgb, var(--plugin-color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--plugin-color-primary) 13%, transparent);
+}
+
+.nex-tree-root {
+  margin-bottom: 2px;
+  font-weight: 650;
+}
+
+.nex-tree-twisty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.nex-tree-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nex-tree-row.is-directory .nex-tree-name,
+.nex-tree-root .nex-tree-name {
+  font-weight: 600;
+}
+
+.nex-tree-meta {
+  min-width: 24px;
+  max-width: 92px;
+  overflow: hidden;
+  color: var(--plugin-color-muted-foreground);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nex-tree-state,
+.nex-tree-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 27px;
+  padding-right: 6px;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 10px;
+}
+
+.nex-tree-error {
+  justify-content: space-between;
+  color: color-mix(in srgb, var(--plugin-danger) 68%, var(--plugin-color-foreground));
+}
+
+.nex-tree-error span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nex-file-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 31px;
+  padding: 3px 6px 3px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--plugin-color-foreground);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 100ms ease, border-color 100ms ease;
+}
+
+.nex-file-row:hover {
+  background: color-mix(in srgb, var(--plugin-color-foreground) 6%, transparent);
+}
+
+.nex-file-row.is-directory:hover {
+  background: color-mix(in srgb, var(--plugin-color-primary) 9%, transparent);
+}
+
+.nex-file-row.is-active {
+  border-color: color-mix(in srgb, var(--plugin-color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--plugin-color-primary) 13%, transparent);
+}
+
+.nex-file-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 21px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 5px;
+  font-family: var(--font-mono, monospace);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.nex-glyph-dir {
+  color: #e8b658;
+  background: color-mix(in srgb, #e8b658 15%, transparent);
+}
+
+.nex-glyph-image {
+  color: #64c8a2;
+  background: color-mix(in srgb, #64c8a2 14%, transparent);
+}
+
+.nex-glyph-html {
+  color: #f28763;
+  background: color-mix(in srgb, #f28763 14%, transparent);
+}
+
+.nex-glyph-markdown {
+  color: #8f9ef8;
+  background: color-mix(in srgb, #8f9ef8 14%, transparent);
+}
+
+.nex-glyph-code {
+  color: #72aaf8;
+  background: color-mix(in srgb, #72aaf8 14%, transparent);
+}
+
+.nex-glyph-config {
+  color: #c796ec;
+  background: color-mix(in srgb, #c796ec 14%, transparent);
+}
+
+.nex-glyph-text {
+  color: #b1bac7;
+  background: color-mix(in srgb, #b1bac7 12%, transparent);
+}
+
+.nex-glyph-archive {
+  color: #d69e68;
+  background: color-mix(in srgb, #d69e68 13%, transparent);
+}
+
+.nex-glyph-media {
+  color: #e980a4;
+  background: color-mix(in srgb, #e980a4 13%, transparent);
+}
+
+.nex-glyph-other,
+.nex-glyph-file {
+  color: #9ca8b8;
+  background: color-mix(in srgb, #9ca8b8 12%, transparent);
+}
+
+.nex-file-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nex-file-row.is-directory .nex-file-name {
+  font-weight: 580;
+}
+
+.nex-file-meta {
+  max-width: 62px;
+  overflow: hidden;
+  color: var(--plugin-color-muted-foreground);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nex-file-row.is-directory .nex-file-meta {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.nex-load-more {
+  display: block;
+  width: calc(100% - 8px);
+  margin: 6px 4px;
+  padding: 6px;
+  border: 1px dashed color-mix(in srgb, var(--plugin-color-border) 86%, transparent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.nex-load-more:hover {
+  color: var(--plugin-color-foreground);
+  background: color-mix(in srgb, var(--plugin-color-foreground) 5%, transparent);
+}
+
+.nex-list-footnote {
+  padding: 7px 6px;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 10px;
+  text-align: center;
+}
+
+.nex-list-state,
+.nex-list-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 120px;
+  padding: 16px;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 11px;
+  text-align: center;
+}
+
+.nex-list-state {
+  flex-direction: row;
+}
+
+.nex-list-error strong {
+  color: var(--plugin-color-foreground);
+}
+
+.nex-list-error span {
+  overflow-wrap: anywhere;
+}
+
+.nex-file-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-height: 25px;
+  padding: 4px 8px;
+  border-top: 1px solid var(--plugin-soft-line);
+  color: var(--plugin-color-muted-foreground);
+  font-size: 9px;
+}
+
+.nex-path-mini {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono, monospace);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nex-file-foot span:last-child {
+  max-width: 42%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nex-preview-pane,
+.nex-local-main {
+  min-width: 0;
+  min-height: 0;
+  background: var(--plugin-color-background);
+}
+
+.nex-local-main {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.nex-preview-pane {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+}
+
+.nex-preview {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.nex-preview-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--plugin-soft-line);
+  background: color-mix(in srgb, var(--plugin-color-background) 97%, var(--plugin-color-foreground));
+}
+
+.nex-preview-glyph {
+  flex: 0 0 auto;
+}
+
+.nex-preview-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nex-preview-title strong {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nex-preview-title span {
+  overflow: hidden;
+  color: var(--plugin-color-muted-foreground);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nex-preview-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+}
+
+.nex-segment {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--plugin-color-background) 93%, var(--plugin-color-foreground));
+}
+
+.nex-segment button {
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.nex-segment button.is-active {
+  background: var(--plugin-color-primary);
+  color: var(--plugin-color-primary-foreground);
+  font-weight: 650;
+}
+
+.nex-preview-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.nex-center-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 140px;
+  padding: 22px;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 11px;
+  text-align: center;
+}
+
+.nex-spinner {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  border: 2px solid color-mix(in srgb, var(--plugin-color-muted-foreground) 28%, transparent);
+  border-top-color: var(--plugin-color-primary);
+  border-radius: 50%;
+  animation: nex-spin 720ms linear infinite;
+}
+
+@keyframes nex-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nex-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 220px;
+  height: 100%;
+  padding: 24px;
+  color: var(--plugin-color-muted-foreground);
+  text-align: center;
+}
+
+.nex-empty strong {
+  color: var(--plugin-color-foreground);
+  font-size: 13px;
+}
+
+.nex-empty p {
+  max-width: 390px;
+  margin: 0;
+  font-size: 11px;
+}
+
+.nex-empty-art {
+  position: relative;
+  width: 74px;
+  height: 56px;
+  margin-bottom: 6px;
+  border: 1px solid color-mix(in srgb, var(--plugin-color-primary) 35%, var(--plugin-color-border));
+  border-radius: 12px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--plugin-color-primary) 15%, var(--plugin-color-background)), color-mix(in srgb, var(--plugin-color-background) 92%, var(--plugin-color-foreground)));
+  box-shadow: 0 9px 28px color-mix(in srgb, var(--plugin-color-primary) 12%, transparent);
+}
+
+.nex-empty-art::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  width: 17px;
+  height: 21px;
+  border: 2px solid color-mix(in srgb, var(--plugin-color-primary) 72%, var(--plugin-color-foreground));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--plugin-color-background) 70%, transparent);
+  transform: rotate(-5deg);
+}
+
+.nex-empty-art span {
+  position: absolute;
+  right: 13px;
+  height: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--plugin-color-muted-foreground) 48%, transparent);
+}
+
+.nex-empty-art span:nth-child(1) {
+  top: 18px;
+  width: 22px;
+}
+
+.nex-empty-art span:nth-child(2) {
+  top: 28px;
+  width: 18px;
+}
+
+.nex-empty-art span:nth-child(3) {
+  top: 38px;
+  width: 13px;
+  background: color-mix(in srgb, var(--plugin-success) 65%, transparent);
+}
+
+.nex-empty-compact {
+  min-height: 170px;
+  height: auto;
+}
+
+.nex-error-card,
+.nex-unsupported {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 220px;
+  padding: 24px;
+  color: var(--plugin-color-muted-foreground);
+  text-align: center;
+}
+
+.nex-error-card strong,
+.nex-unsupported strong {
+  color: var(--plugin-color-foreground);
+  font-size: 14px;
+}
+
+.nex-error-card span,
+.nex-unsupported span {
+  max-width: 460px;
+  overflow-wrap: anywhere;
+}
+
+.nex-unsupported p {
+  max-width: 460px;
+  margin: 0;
+  font-size: 11px;
+}
+
+.nex-unsupported-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 60px;
+  margin-bottom: 3px;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 10px 10px 13px 13px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--plugin-color-foreground) 8%, var(--plugin-color-background)), color-mix(in srgb, var(--plugin-color-foreground) 3%, var(--plugin-color-background)));
+  color: var(--plugin-color-muted-foreground);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.nex-text-preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px;
+}
+
+.nex-editor-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--plugin-color-background) 94%, #000);
+}
+
+.nex-preview-note {
+  margin: 0 0 7px;
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--plugin-warning) 24%, var(--plugin-color-border));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--plugin-warning) 9%, var(--plugin-color-background));
+  color: color-mix(in srgb, var(--plugin-warning) 50%, var(--plugin-color-foreground));
+  font-size: 10px;
+}
+
+.nex-image-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+}
+
+.nex-image-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 20px;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 50% 20%, color-mix(in srgb, var(--plugin-color-primary) 10%, transparent), transparent 55%),
+    color-mix(in srgb, var(--plugin-color-background) 94%, #000);
+}
+
+.nex-image-checker {
+  width: 100%;
+  max-width: 620px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--plugin-color-border) 82%, transparent);
+  border-radius: 8px;
+  background-color: color-mix(in srgb, #808080 18%, var(--plugin-color-background));
+  background-image:
+    linear-gradient(45deg, color-mix(in srgb, #808080 14%, transparent) 25%, transparent 25%),
+    linear-gradient(-45deg, color-mix(in srgb, #808080 14%, transparent) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, color-mix(in srgb, #808080 14%, transparent) 75%),
+    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, #808080 14%, transparent) 75%);
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-size: 16px 16px;
+  box-shadow: 0 12px 34px color-mix(in srgb, #000 28%, transparent);
+}
+
+.nex-image-mosaic-stack {
+  position: relative;
+  width: 100%;
+  min-height: 1px;
+  overflow: hidden;
+}
+
+.nex-image-mosaic-tile {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.nex-image-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0 3px;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 10px;
+}
+
+.nex-image-info > div:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nex-image-info strong {
+  color: var(--plugin-color-foreground);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+.nex-image-info p {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 2px solid color-mix(in srgb, var(--plugin-color-primary) 48%, transparent);
+  background: color-mix(in srgb, var(--plugin-color-primary) 6%, transparent);
+  line-height: 1.55;
+}
+
+.nex-image-note {
+  color: color-mix(in srgb, var(--plugin-success) 55%, var(--plugin-color-foreground));
+}
+
+.nex-html-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px;
+}
+
+.nex-html-safety {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--plugin-color-primary) 22%, var(--plugin-soft-line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--plugin-color-primary) 6%, var(--plugin-color-background));
+  color: var(--plugin-color-muted-foreground);
+  font-size: 10px;
+}
+
+.nex-html-safety > div:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nex-html-safety strong {
+  color: color-mix(in srgb, var(--plugin-color-primary) 65%, var(--plugin-color-foreground));
+  font-size: 11px;
+}
+
+.nex-html-removed {
+  color: color-mix(in srgb, var(--plugin-warning) 55%, var(--plugin-color-foreground));
+}
+
+.nex-html-safety .nex-preview-note {
+  margin: 2px 0 0;
+}
+
+.nex-html-doc {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 9px;
+  background: var(--plugin-color-background);
+  color: var(--plugin-color-foreground);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--plugin-color-foreground) 4%, transparent);
+}
+
+.nex-html-doc .nex-html-h1,
+.nex-html-doc .nex-html-h2,
+.nex-html-doc .nex-html-h3,
+.nex-html-doc .nex-html-h4,
+.nex-html-doc .nex-html-h5,
+.nex-html-doc .nex-html-h6 {
+  margin: 0.8em 0 0.45em;
+  line-height: 1.25;
+}
+
+.nex-html-doc .nex-html-h1 {
+  margin-top: 0;
+  font-size: 1.7em;
+}
+
+.nex-html-doc .nex-html-h2 {
+  font-size: 1.42em;
+}
+
+.nex-html-doc .nex-html-h3 {
+  font-size: 1.2em;
+}
+
+.nex-html-doc .nex-html-p {
+  margin: 0.65em 0;
+}
+
+.nex-html-doc .nex-html-ul,
+.nex-html-doc .nex-html-ol {
+  margin: 0.6em 0;
+  padding-left: 1.6em;
+}
+
+.nex-html-doc .nex-html-li {
+  margin: 0.22em 0;
+}
+
+.nex-html-doc .nex-html-a {
+  color: color-mix(in srgb, var(--plugin-color-primary) 80%, #7cc4ff);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
+
+.nex-html-doc .nex-html-code {
+  padding: 0.12em 0.32em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--plugin-color-foreground) 8%, transparent);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.92em;
+}
+
+.nex-html-doc .nex-html-pre {
+  margin: 0.7em 0;
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--plugin-color-foreground) 5%, transparent);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9em;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.nex-html-doc .nex-html-pre .nex-html-code {
+  padding: 0;
+  background: transparent;
+}
+
+.nex-html-doc .nex-html-blockquote {
+  margin: 0.8em 0;
+  padding: 0.25em 0 0.25em 0.9em;
+  border-left: 3px solid color-mix(in srgb, var(--plugin-color-primary) 45%, var(--plugin-color-border));
+  color: var(--plugin-color-muted-foreground);
+}
+
+.nex-html-doc .nex-html-hr {
+  margin: 1em 0;
+  border: 0;
+  border-top: 1px solid var(--plugin-color-border);
+}
+
+.nex-html-doc .nex-html-table {
+  width: 100%;
+  margin: 0.8em 0;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.nex-html-doc .nex-html-th,
+.nex-html-doc .nex-html-td {
+  padding: 6px 8px;
+  border: 1px solid var(--plugin-soft-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.nex-html-doc .nex-html-th {
+  background: color-mix(in srgb, var(--plugin-color-foreground) 7%, transparent);
+  font-weight: 650;
+}
+
+.nex-html-doc .nex-html-details {
+  margin: 0.6em 0;
+  padding: 7px 9px;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 7px;
+}
+
+.nex-html-doc .nex-html-summary {
+  font-weight: 650;
+  cursor: default;
+}
+
+.nex-html-notice {
+  margin: 0.55em 0;
+  padding: 6px 8px;
+  border: 1px dashed color-mix(in srgb, var(--plugin-warning) 35%, var(--plugin-color-border));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--plugin-warning) 7%, transparent);
+  color: var(--plugin-color-muted-foreground);
+  font-size: 0.88em;
+}
+
+.nex-html-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.nex-html-image-frame {
+  width: 100%;
+  max-width: 420px;
+  align-self: flex-start;
+}
+
+.nex-image-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 0.82em;
+}
+
+.nex-image-caption span {
+  opacity: 0.84;
+}
+
+.nex-image-error {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border: 1px dashed color-mix(in srgb, var(--plugin-warning) 36%, var(--plugin-color-border));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--plugin-warning) 7%, transparent);
+  color: var(--plugin-color-muted-foreground);
+  font-size: 0.86em;
+}
+
+.nex-image-error strong {
+  color: var(--plugin-color-foreground);
+}
+
+.nex-onboarding {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  padding: 24px;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 50% 20%, color-mix(in srgb, var(--plugin-color-primary) 10%, transparent), transparent 38%),
+    var(--plugin-color-background);
+}
+
+.nex-onboarding-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  padding: 30px 28px 24px;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 16px;
+  background: var(--plugin-panel);
+  box-shadow: 0 20px 60px color-mix(in srgb, #000 20%, transparent);
+  text-align: center;
+}
+
+.nex-onboarding-mark {
+  position: relative;
+  width: 58px;
+  height: 48px;
+  margin: 7px 0 17px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, var(--plugin-color-primary), color-mix(in srgb, var(--plugin-color-primary) 58%, #36c98f));
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--plugin-color-primary) 32%, transparent);
+}
+
+.nex-onboarding-mark::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 7px;
+  width: 24px;
+  height: 14px;
+  border-radius: 7px 7px 2px 2px;
+  background: color-mix(in srgb, var(--plugin-color-primary) 80%, #36c98f);
+}
+
+.nex-onboarding-mark::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  height: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--plugin-color-primary-foreground) 75%, transparent);
+  box-shadow: 0 -10px 0 color-mix(in srgb, var(--plugin-color-primary-foreground) 42%, transparent);
+}
+
+.nex-onboarding-card h2 {
+  margin: 0 0 9px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.nex-onboarding-card > p {
+  max-width: 440px;
+  margin: 0 0 18px;
+  color: var(--plugin-color-muted-foreground);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.nex-onboarding-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 19px;
+  flex-wrap: wrap;
+}
+
+.nex-onboarding-steps span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px 5px 5px;
+  border: 1px solid var(--plugin-soft-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--plugin-color-background) 96%, var(--plugin-color-foreground));
+  font-size: 10px;
+}
+
+.nex-onboarding-steps b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--plugin-color-primary) 18%, transparent);
+  color: color-mix(in srgb, var(--plugin-color-primary) 72%, var(--plugin-color-foreground));
+  font-size: 9px;
+}
+
+.nex-onboarding-note {
+  margin-top: 16px !important;
+  margin-bottom: 0 !important;
+  font-size: 10px !important;
+}
+
+@container (max-width: 620px) {
+  .nex-file-foot {
+    display: none;
+  }
+
+  .nex-preview-head {
+    min-height: 43px;
+    padding: 6px 8px;
+  }
+
+  .nex-brand-text span {
+    display: none;
+  }
+
+  .nex-topbar {
+    gap: 6px;
+  }
+
+  .nex-top-actions {
+    gap: 4px;
+  }
+
+  .nex-host-select {
+    max-width: 120px;
+  }
+}
+
+@container (max-width: 390px) {
+  .nex-brand-text {
+    display: none;
+  }
+
+  .nex-brand {
+    min-width: auto;
+  }
+
+  .nex-onboarding {
+    padding: 13px;
+  }
+
+  .nex-onboarding-card {
+    padding: 23px 17px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nex-root *,
+  .nex-root *::before,
+  .nex-root *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

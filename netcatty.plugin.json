@@ -1,0 +1,85 @@
+{
+  "manifestVersion": 1,
+  "id": "com.netcatty.resource-explorer",
+  "name": "netcatty-explorer",
+  "displayName": {
+    "en": "Resource Explorer",
+    "zh-CN": "资源管理器",
+    "zh-TW": "資源管理器"
+  },
+  "description": {
+    "en": "Browse saved SSH hosts over SFTP inside the terminal sidebar, with Markdown, text/code, image, and safe static HTML previews.",
+    "zh-CN": "在终端左侧栏中通过 SFTP 浏览已保存的 SSH 主机，并预览 Markdown、文本/代码、图片与静态 HTML。",
+    "zh-TW": "在終端左側欄中透過 SFTP 瀏覽已儲存的 SSH 主機，並預覽 Markdown、文字/程式碼、圖片與靜態 HTML。"
+  },
+  "version": "0.1.8",
+  "publisher": "netcatty-community",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/LeeScenic/netcatty-plugin-file-browser",
+  "repository": "https://github.com/LeeScenic/netcatty-plugin-file-browser",
+  "engines": {
+    "netcatty": ">=1.2.4",
+    "api": ">=0.1.0-internal.1 <0.2.0"
+  },
+  "features": {
+    "required": [
+      "views.terminal-sidebar",
+      "views.host-drawn",
+      "host.interactions",
+      "vault.host-sftp"
+    ]
+  },
+  "main": {
+    "browser": "dist/index.js"
+  },
+  "activationEvents": [
+    "onView:com.netcatty.resource-explorer.sidebar"
+  ],
+  "permissions": {
+    "required": [
+      "views",
+      "storage"
+    ],
+    "optional": [
+      {
+        "permission": "vault.metadata",
+        "resources": [
+          "*"
+        ],
+        "reason": "Select and remember saved SSH hosts so the explorer can list their files over SFTP / 选择并记住已保存的 SSH 主机，以便通过 SFTP 浏览其文件"
+      },
+      {
+        "permission": "sftp.read",
+        "resources": [
+          "*"
+        ],
+        "reason": "List directories and read remote files for previews on the saved host you selected / 在您选择的已保存主机上读取远程目录和文件用于预览"
+      },
+      {
+        "permission": "ui.interact",
+        "resources": [
+          "*"
+        ],
+        "reason": "Open a local file through Netcatty's native file picker and open a selected host in the built-in SFTP view / 通过 Netcatty 原生文件选择器打开本地文件，并在内置 SFTP 视图中打开所选主机"
+      }
+    ]
+  },
+  "contributes": {
+    "views": [
+      {
+        "id": "com.netcatty.resource-explorer.sidebar",
+        "title": {
+          "en": "Explorer",
+          "zh-CN": "资源管理器",
+          "zh-TW": "資源管理器"
+        },
+        "location": "terminal-sidebar",
+        "icon": {
+          "kind": "theme",
+          "name": "folder"
+        },
+        "order": 15
+      }
+    ]
+  }
+}

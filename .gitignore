@@ -1,0 +1,9 @@
+node_modules/
+dist/*
+!dist/SHA256SUMS
+!dist/netcatty-explorer-0.1.8.ncpkg
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

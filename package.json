@@ -1,0 +1,41 @@
+{
+  "name": "netcatty-explorer-plugin",
+  "version": "0.1.8",
+  "private": true,
+  "description": "Resource Explorer plugin for Netcatty terminal sidebar",
+  "homepage": "https://github.com/LeeScenic/netcatty-plugin-file-browser#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeeScenic/netcatty-plugin-file-browser.git"
+  },
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "pack": "node build.mjs && node scripts/pack.mjs",
+    "validate": "node node_modules/@netcatty/plugin-cli/dist/cli.js validate dist/netcatty-explorer-0.1.8.ncpkg",
+    "test": "node --test tests/*.test.mjs",
+    "smoke:ui": "node scripts/smoke-ui.mjs"
+  },
+  "dependencies": {
+    "@netcatty/plugin-contract": "file:vendor/netcatty-plugin-contract-0.1.0-internal.1.tgz",
+    "@netcatty/plugin-sdk": "file:vendor/netcatty-plugin-sdk-0.1.0-internal.1.tgz",
+    "bmp-js": "0.1.0",
+    "css-tree": "^3.2.1",
+    "fast-png": "8.0.0",
+    "gifuct-js": "2.1.2",
+    "jpeg-js": "0.4.4",
+    "marked": "18.4.5",
+    "parse5": "7.3.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@netcatty/plugin-cli": "file:vendor/netcatty-plugin-cli-0.1.0-internal.1.tgz",
+    "esbuild": "0.27.2",
+    "jsdom": "29.1.1"
+  }
+}
