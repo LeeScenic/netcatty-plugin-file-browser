@@ -2,10 +2,20 @@
 
 一个可导入安装版 Netcatty 1.2.4 的浏览器型插件。它在终端左侧栏增加「资源管理器」入口，通过已保存的 Vault SSH 主机连接 SFTP，以 VS Code 式原地文件树浏览目录，并预览 Markdown、文本、代码、图片和静态 HTML。
 
+## 版本信息
+
+- 当前版本 `0.1.8`
+- Git tag `v0.1.8`，版本号采用 `vMAJOR.MINOR.PATCH` 格式
+- 发布日期 `2026-12-31`
+- GitHub Release [v0.1.8](https://github.com/LeeScenic/netcatty-plugin-file-browser/releases/tag/v0.1.8)
+- 安装包下载 [netcatty-explorer-0.1.8.ncpkg](https://github.com/LeeScenic/netcatty-plugin-file-browser/releases/download/v0.1.8/netcatty-explorer-0.1.8.ncpkg)
+- 校验文件下载 [SHA256SUMS](https://github.com/LeeScenic/netcatty-plugin-file-browser/releases/download/v0.1.8/SHA256SUMS)
+- 适用 Netcatty `>=1.2.4`，插件 API `>=0.1.0-internal.1 <0.2.0`
+
 ## 安装
 
-1. 打开 Netcatty 的「设置 → 插件」。
-2. 选择导入本地插件包，导入 `dist/netcatty-explorer-0.1.8.ncpkg`。
+1. 从 GitHub Release 下载 `netcatty-explorer-0.1.8.ncpkg`，或使用仓库内的 `dist/netcatty-explorer-0.1.8.ncpkg`。
+2. 打开 Netcatty 的「设置 → 插件」，选择导入本地插件包并导入上述文件。
 3. 导入后的插件默认处于停用状态。打开插件详情，核对权限后启用。
 4. 允许下列可选权限
    - `vault.metadata`，选择并记住已保存的 SSH 主机。
@@ -17,6 +27,20 @@
 插件导入后不需要重启。停用、启用或修改权限后，按界面提示重新打开视图即可。
 
 如果已经导入过旧版，请先在插件详情中卸载旧版，再导入 `0.1.8` 并重新启用。
+
+## 版本记录
+
+### v0.1.8
+
+首个公开版本，包含以下主要能力。
+
+- 在 Netcatty 终端左侧栏提供 SFTP 资源管理器。
+- 支持手动选择 Vault 主机、输入目录并设为浏览根，每个主机独立保存浏览根。
+- 支持原地展开文件树、可拖动分栏、文件树折叠和布局持久化。
+- 支持 Markdown、文本与代码、PNG/JPEG/GIF/BMP 图片以及静态 HTML 安全预览。
+- Markdown 和 HTML 支持「安全预览 / 源码」切换。
+- 支持将未截断的远程图片、Markdown 和 HTML 另存到本地。
+- 支持在 Netcatty 内置 SFTP 中打开当前主机。
 
 ## 主机与浏览根
 
