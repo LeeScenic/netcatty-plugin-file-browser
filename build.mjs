@@ -24,7 +24,7 @@ const result = await build({
 
 await writeFile('dist/build-metafile.json', JSON.stringify(result.metafile, null, 2));
 
-for (const file of ['netcatty.plugin.json', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+for (const file of ['netcatty.plugin.json', 'README.md', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md']) {
   try {
     await cp(file, `dist/package/${file}`);
   } catch (error) {
